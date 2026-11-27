@@ -137,7 +137,7 @@ function Login() {
         setBusy(false);
         if (error) setErr("Email ou mot de passe incorrect.");
       }}>
-        <div className="eyebrow"><span className="seal">S</span>SPICA · Administration du plan</div>
+        <div className="eyebrow"><span className="seal">S</span>SPICA Libra · Administration du plan</div>
         <h1 className="panel-title">Connexion</h1>
         <p className="muted">Espace réservé à YRSA Communications pour mettre à jour le plan.</p>
         <label className="lbl" htmlFor="em">Email</label>

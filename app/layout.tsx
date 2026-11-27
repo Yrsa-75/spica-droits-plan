@@ -7,8 +7,8 @@ const body = Public_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "70
 const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["500", "700"], variable: "--f-mono" });
 
 export const metadata: Metadata = {
-  title: "Plan SPICA Droits",
-  description: "Plan de construction de la plateforme de gestion des droits SPICA, bloc par bloc.",
+  title: "Plan SPICA Libra",
+  description: "Plan de construction de SPICA Libra, la plateforme de gestion des droits de SPICA, bloc par bloc.",
   robots: { index: false, follow: false },
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };

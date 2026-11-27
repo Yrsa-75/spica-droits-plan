@@ -12,7 +12,7 @@ type Props = {
 };
 
 type View = { lot: string; show: "all" | "in" | "out" | "tbd"; status: string; q: string; open: Record<string, boolean> };
-const LS = "spica-droits-plan-view-v1";
+const LS = "spica-droits-plan-view-v2";
 const lotColor = (l: Lot) => `var(--lot-${l.color})`;
 
 export default function PlanView({ plan, editable, onChange, badge, updatedLabel }: Props) {
@@ -67,10 +67,10 @@ export default function PlanView({ plan, editable, onChange, badge, updatedLabel
     <div className="wrap">
       <header className="top">
         <div>
-          <div className="eyebrow"><span className="seal">S</span>SPICA · Gestion des droits · Plan de construction v1</div>
+          <div className="eyebrow"><span className="seal">S</span>SPICA Libra · Gestion des droits · Plan de construction</div>
           <h1>Tout ce que nous allons construire, bloc par bloc</h1>
           <p className="lede">
-            Socle, catalogue, contrats et droits, finances, reprise des données Dabaz, travaux transverses et idées pour plus tard.
+            Le forfait v1 en sept blocs, les options chiffrées à part et les idées pour plus tard.
             Les blocs actifs forment le périmètre chiffré ; les blocs hachurés sont hors périmètre à ce stade.
           </p>
         </div>
@@ -133,7 +133,7 @@ export default function PlanView({ plan, editable, onChange, badge, updatedLabel
       </section>
 
       <section className="sec">
-        <div className="sec-h"><h2>Jalons cibles</h2><p>Hypothèse : démarrage le 07/12/2026, deux flux en parallèle. Dates à recaler sur la fin du contrat Dabaz.</p></div>
+        <div className="sec-h"><h2>Jalons cibles</h2><p>Hypothèse : démarrage le 14/12/2026, puis deux mois de fonctionnement en double avec Dabaz. Dates à recaler à la signature du devis.</p></div>
         <div className="road"><ol>
           {plan.jalons.map((j) => {
             const l = plan.lots.find((x) => x.id === j[2]) || plan.lots[0];
@@ -182,8 +182,8 @@ export default function PlanView({ plan, editable, onChange, badge, updatedLabel
       {!shown.length && <div className="empty" style={{ marginTop: 24 }}>Aucun bloc ne correspond à ces filtres.</div>}
 
       <footer className="foot-note">
-        <span>Plan établi par YRSA Communications pour SPICA à partir des exports Dabaz du 16/11/2026.</span>
-        <span>Chiffrage provisoire tant que les exports des ventes, cessions et contrats n'ont pas été analysés.</span>
+        <span>Plan établi par YRSA Communications pour SPICA à partir des exports Dabaz du 16/11/2026 et des réponses de SPICA du 27/11/2026.</span>
+        <span>Les options et les idées pour plus tard ne font pas partie du forfait.</span>
       </footer>
     </div>
   );

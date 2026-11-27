@@ -11,7 +11,7 @@ export default async function Acces({ searchParams }: { searchParams: Promise<{ 
   return (
     <main className="center-page">
       <form action={login} className="panel">
-        <div className="eyebrow"><span className="seal">S</span>SPICA · Gestion des droits · Plan de construction</div>
+        <div className="eyebrow"><span className="seal">S</span>SPICA Libra · Plan de construction</div>
         <h1 className="panel-title">Accès réservé</h1>
         <p className="muted">Ce plan est confidentiel. Saisissez le mot de passe transmis par YRSA Communications.</p>
         <label className="lbl" htmlFor="password">Mot de passe</label>
