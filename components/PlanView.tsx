@@ -12,7 +12,7 @@ type Props = {
 };
 
 type View = { lot: string; show: "all" | "in" | "out" | "tbd"; status: string; q: string; open: Record<string, boolean> };
-const LS = "spica-droits-plan-view-v2";
+const LS = "spica-droits-plan-view-v3";
 const lotColor = (l: Lot) => `var(--lot-${l.color})`;
 
 export default function PlanView({ plan, editable, onChange, badge, updatedLabel }: Props) {
@@ -70,7 +70,7 @@ export default function PlanView({ plan, editable, onChange, badge, updatedLabel
           <div className="eyebrow"><span className="seal">S</span>SPICA Libra · Gestion des droits · Plan de construction</div>
           <h1>Tout ce que nous allons construire, bloc par bloc</h1>
           <p className="lede">
-            Le forfait v1 en sept blocs, les options chiffrées à part et les idées pour plus tard.
+            Un produit complet, clé en main, livré en huit blocs. Les idées pour plus tard sont listées à part.
             Les blocs actifs forment le périmètre chiffré ; les blocs hachurés sont hors périmètre à ce stade.
           </p>
         </div>
@@ -183,7 +183,7 @@ export default function PlanView({ plan, editable, onChange, badge, updatedLabel
 
       <footer className="foot-note">
         <span>Plan établi par YRSA Communications pour SPICA à partir des exports Dabaz du 16/11/2026 et des réponses de SPICA du 27/11/2026.</span>
-        <span>Les options et les idées pour plus tard ne font pas partie du forfait.</span>
+        <span>Les idées pour plus tard ne font pas partie du forfait.</span>
       </footer>
     </div>
   );

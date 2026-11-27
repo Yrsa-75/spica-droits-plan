@@ -33,7 +33,7 @@ Vercel > projet spica-droits-plan > Settings > Environment Variables > CLIENT_PA
 
 `data/seed.json` contient la version 1 du plan (familles, blocs, sous-blocs, jours, jalons). Il sert uniquement à remplir la base la première fois : ensuite, tout se modifie depuis `/admin` et chaque enregistrement crée une nouvelle version.
 
-Familles depuis la version 2 : C Cadrage (non chiffré), L Forfait v1 (sept blocs), O Options (chiffrées à part), X Plus tard. La version 1 (périmètre large, 217 jours) reste consultable dans l'historique de `/admin`. Les couleurs des familles sont dans `app/globals.css` (variables `--lot-...`).
+Familles depuis la version 4 : C Cadrage (non chiffré), L Forfait v1 (huit blocs, tout compris), X Plus tard. La version 1 (périmètre large, 217 jours) reste consultable dans l'historique de `/admin`. Les couleurs des familles sont dans `app/globals.css` (variables `--lot-...`).
 
 ## Installer sur une nouvelle base Supabase
 

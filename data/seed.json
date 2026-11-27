@@ -3,7 +3,7 @@
   "rate": 410,
   "reserve": 0.2,
   "updatedAt": "2026-11-27",
-  "version": 3
+  "version": 4
  },
  "statuses": [
   "À cadrer",
@@ -23,14 +23,8 @@
   {
    "id": "L",
    "name": "Forfait v1",
-   "sub": "La plateforme SPICA Libra livrée en sept blocs, validés un par un",
+   "sub": "SPICA Libra, produit complet clé en main, livré en huit blocs validés un par un",
    "color": "socle"
-  },
-  {
-   "id": "O",
-   "name": "Options",
-   "sub": "Fonctionnalités chiffrées à part, activables à la demande",
-   "color": "finances"
   },
   {
    "id": "X",
@@ -138,7 +132,7 @@
    "crit": "Bloquant",
    "subs": [
     {
-     "t": "Périmètre du forfait arrêté : sept blocs, 41 jours",
+     "t": "Périmètre du forfait arrêté : huit blocs, 46 jours, tout compris",
      "f": "d"
     },
     {
@@ -241,7 +235,7 @@
      "f": ""
     },
     {
-     "t": "Tous les comptes voient toutes les données (confirmé par SPICA)",
+     "t": "Tous les comptes voient toutes les données, sauf les documents sensibles réservés aux administrateurs",
      "f": ""
     },
     {
@@ -275,7 +269,7 @@
    "id": "L02",
    "lot": "L",
    "name": "Catalogue, intervenants et rediffusions",
-   "days": 7,
+   "days": 8,
    "status": "À cadrer",
    "scope": true,
    "obj": "Réunir tout ce qui identifie et décrit un film, et le retrouver en quelques secondes.",
@@ -316,7 +310,7 @@
      "f": ""
     },
     {
-     "t": "Restriction juridique : drapeau et note sur la fiche",
+     "t": "Restrictions juridiques détaillées : nature, niveau, version corrigée, suivi",
      "f": ""
     },
     {
@@ -372,6 +366,10 @@
     },
     {
      "t": "Saisie d'une même cession sur plusieurs films",
+     "f": ""
+    },
+    {
+     "t": "Documents sensibles (contrats de travail, données personnelles) réservés aux administrateurs",
      "f": ""
     }
    ],
@@ -555,6 +553,45 @@
   {
    "id": "L07",
    "lot": "L",
+   "name": "Analyse des contrats par IA",
+   "days": 4,
+   "status": "À cadrer",
+   "scope": true,
+   "obj": "Déposer un contrat PDF et obtenir une proposition de saisie, à valider.",
+   "in": "Contrats PDF",
+   "out": "Contrat et cessions préremplis",
+   "deps": [
+    "L03"
+   ],
+   "cx": "ambitieux",
+   "crit": "Important",
+   "subs": [
+    {
+     "t": "Extraction des parties, dates, durée, territoires, médias, exclusivité",
+     "f": ""
+    },
+    {
+     "t": "Proposition toujours validée par un administrateur",
+     "f": ""
+    },
+    {
+     "t": "Mise au point sur les contrats fournis par SPICA",
+     "f": ""
+    },
+    {
+     "t": "Cadre de confidentialité pour les contrats contenant des données personnelles",
+     "f": "t"
+    },
+    {
+     "t": "Coût d'usage de l'IA, à intégrer au coût mensuel de fonctionnement",
+     "f": "t"
+    }
+   ],
+   "note": "Demandé par SPICA dans sa note de besoins."
+  },
+  {
+   "id": "L08",
+   "lot": "L",
    "name": "Recette, formation et mise en ligne",
    "days": 3,
    "status": "À cadrer",
@@ -565,7 +602,8 @@
    "deps": [
     "L04",
     "L05",
-    "L06"
+    "L06",
+    "L07"
    ],
    "cx": "simple",
    "crit": "Important",
@@ -588,68 +626,6 @@
     },
     {
      "t": "Fiche sur les données personnelles stockées",
-     "f": ""
-    }
-   ],
-   "note": null
-  },
-  {
-   "id": "O01",
-   "lot": "O",
-   "name": "Analyse des contrats par IA",
-   "days": 4,
-   "status": "À cadrer",
-   "scope": false,
-   "obj": "Déposer un contrat PDF et obtenir une proposition de saisie, à valider.",
-   "in": "Contrats PDF",
-   "out": "Contrat et cessions préremplis",
-   "deps": [
-    "L03"
-   ],
-   "cx": "ambitieux",
-   "crit": "Option",
-   "subs": [
-    {
-     "t": "Extraction des parties, dates, durée, territoires, médias, exclusivité",
-     "f": ""
-    },
-    {
-     "t": "Proposition toujours validée par un administrateur",
-     "f": ""
-    },
-    {
-     "t": "Mise au point sur les contrats fournis par SPICA",
-     "f": ""
-    },
-    {
-     "t": "Coût d'usage de l'IA, refacturé au réel",
-     "f": "t"
-    }
-   ],
-   "note": "Ordre de grandeur. Figure dans la note de besoins de SPICA."
-  },
-  {
-   "id": "O02",
-   "lot": "O",
-   "name": "Restrictions juridiques détaillées",
-   "days": 1,
-   "status": "À cadrer",
-   "scope": false,
-   "obj": "Remplacer le drapeau et la note par une fiche de restriction structurée.",
-   "in": "Catalogue",
-   "out": "Restrictions suivies dans le temps",
-   "deps": [
-    "L02"
-   ],
-   "cx": "simple",
-   "crit": "Option",
-   "subs": [
-    {
-     "t": "Nature, niveau (information, sous conditions, ne plus diffuser), version corrigée",
-     "f": ""
-    },
-    {
-     "t": "Suivi : en cours, réglé, avec date et pièce jointe",
      "f": ""
     }
    ],
@@ -870,7 +846,7 @@
   ],
   [
    "2027-03-05",
-   "Reprise complète et relevés RNPP en recette (L05, L06)",
+   "Reprise complète, relevés RNPP et analyse par IA en recette (L05, L06, L07)",
    "L"
   ],
   [
