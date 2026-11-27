@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { type Bloc, type Lot, type Plan, STATUS_VAR, fmt, frDate, has, progress, totals } from "@/lib/plan";
+import { type Bloc, type Lot, type Plan, JALONS_NOTE_DEFAUT, STATUS_VAR, fmt, frDate, has, isIsoDate, progress, sortedJalons, totals } from "@/lib/plan";
 
 type Props = {
   plan: Plan;
@@ -133,14 +133,21 @@ export default function PlanView({ plan, editable, onChange, badge, updatedLabel
       </section>
 
       <section className="sec">
-        <div className="sec-h"><h2>Jalons cibles</h2><p>Hypothèse : démarrage le 14/12/2026, puis deux mois de fonctionnement en double avec Dabaz. Dates à recaler à la signature du devis.</p></div>
-        <div className="road"><ol>
-          {plan.jalons.map((j) => {
-            const l = plan.lots.find((x) => x.id === j[2]) || plan.lots[0];
-            return <li key={j[0] + j[1]} className={j[0] <= today ? "past" : ""} style={{ ["--lc" as string]: lotColor(l) }}>
-              <div className="d">{frDate(j[0])}</div><div className="t">{j[1]}</div></li>;
-          })}
-        </ol></div>
+        <div className="sec-h"><h2>Jalons cibles</h2><p>{plan.meta.jalonsNote || JALONS_NOTE_DEFAUT}</p></div>
+        {(() => {
+          const shownJ = sortedJalons(plan).filter((j) => isIsoDate(j[0]));
+          if (!shownJ.length) return <div className="empty">Aucun jalon pour le moment.</div>;
+          return (
+            <div className="road"><ol style={{ gridTemplateColumns: `repeat(${shownJ.length}, minmax(118px, 1fr))`, minWidth: shownJ.length * 118 }}>
+              {shownJ.map((j, i) => {
+                const l = plan.lots.find((x) => x.id === j[2]) || plan.lots[0];
+                return <li key={`${i}-${j[0]}`} className={j[0] <= today ? "past" : ""} style={{ ["--lc" as string]: lotColor(l) }}>
+                  <div className="d">{frDate(j[0])}</div><div className="t">{j[1] || "Sans intitulé"}</div></li>;
+              })}
+            </ol></div>
+          );
+        })()}
+        {editable && onChange && <JalonsEditor plan={plan} today={today} onChange={onChange} />}
       </section>
 
       <div className="bar" id="detail"><div className="bar-in">
@@ -266,6 +273,38 @@ function Card({ b, lot, plan, byId, editable, open, onToggle, onGo, update }: {
         </div>
       )}
     </article>
+  );
+}
+
+// Édition des jalons (console d'administration uniquement) : date, intitulé, famille, ajout et suppression.
+// L'ordre de saisie est libre : les jalons sont triés par date à l'affichage et à l'enregistrement.
+function JalonsEditor({ plan, today, onChange }: { plan: Plan; today: string; onChange: (next: Plan) => void }) {
+  const set = (i: number, k: 0 | 1 | 2, v: string) =>
+    onChange({ ...plan, jalons: plan.jalons.map((j, n) => (n === i ? (j.map((x, m) => (m === k ? v : x)) as [string, string, string]) : j)) });
+  const defaultLot = (plan.lots.find((l) => l.id !== "C") || plan.lots[0]).id;
+  return (
+    <div className="jal" aria-label="Édition des jalons">
+      <label className="jal-note">
+        <span className="jal-k">Phrase affichée à côté du titre</span>
+        <input className="inp" type="text" maxLength={220} value={plan.meta.jalonsNote || ""} placeholder={JALONS_NOTE_DEFAUT}
+          onChange={(e) => onChange({ ...plan, meta: { ...plan.meta, jalonsNote: e.target.value } })} />
+      </label>
+      <div className="jal-k">Jalons ({plan.jalons.length})</div>
+      {plan.jalons.map((j, i) => (
+        <div className="jal-row" key={i}>
+          <input className={`inp${isIsoDate(j[0]) ? "" : " bad"}`} type="date" value={isIsoDate(j[0]) ? j[0] : ""} aria-label={`Date du jalon ${i + 1}`}
+            onChange={(e) => set(i, 0, e.target.value)} />
+          <input className={`inp jl${j[1].trim() ? "" : " bad"}`} type="text" value={j[1]} maxLength={140} placeholder="Intitulé du jalon" aria-label={`Intitulé du jalon ${i + 1}`}
+            onChange={(e) => set(i, 1, e.target.value)} />
+          <select className="inp" value={j[2]} aria-label={`Famille du jalon ${i + 1}`} onChange={(e) => set(i, 2, e.target.value)}>
+            {plan.lots.map((l) => <option key={l.id} value={l.id}>{l.name}</option>)}
+          </select>
+          <button className="btn sm" title="Supprimer ce jalon" aria-label={`Supprimer le jalon ${i + 1}`}
+            onClick={() => onChange({ ...plan, jalons: plan.jalons.filter((_, n) => n !== i) })}>Supprimer</button>
+        </div>
+      ))}
+      <div><button className="btn sm" onClick={() => onChange({ ...plan, jalons: [...plan.jalons, [today, "", defaultLot]] })}>Ajouter un jalon</button></div>
+    </div>
   );
 }
 

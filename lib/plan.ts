@@ -19,7 +19,7 @@ export type Bloc = {
 };
 export type Lot = { id: string; name: string; sub: string; color: string };
 export type Plan = {
-  meta: { rate: number; reserve: number; updatedAt: string; version: number };
+  meta: { rate: number; reserve: number; updatedAt: string; version: number; jalonsNote?: string };
   statuses: string[];
   lots: Lot[];
   blocs: Bloc[];
@@ -69,6 +69,23 @@ export function totals(plan: Plan) {
   return t;
 }
 
+// Jalons : [date AAAA-MM-JJ, intitulé, identifiant de la famille]
+export const JALONS_NOTE_DEFAUT = "Dates cibles, à recaler à la signature du devis.";
+export const isIsoDate = (s: string) => /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(`${s}T00:00:00Z`));
+export const sortedJalons = (plan: Plan) => [...plan.jalons].sort((a, b) => a[0].localeCompare(b[0]));
+
+// Renvoie un message d'erreur lisible si un jalon est incomplet, sinon null.
+export function jalonsError(plan: Plan): string | null {
+  for (let i = 0; i < plan.jalons.length; i++) {
+    const [d, t, l] = plan.jalons[i];
+    if (!isIsoDate(d)) return `Le jalon n° ${i + 1} n'a pas de date valide.`;
+    if (!t || !t.trim()) return `Le jalon du ${frDate(d)} n'a pas d'intitulé.`;
+    if (t.length > 140) return `L'intitulé du jalon du ${frDate(d)} dépasse 140 caractères.`;
+    if (!plan.lots.some((x) => x.id === l)) return `Le jalon du ${frDate(d)} n'est rattaché à aucune famille.`;
+  }
+  return null;
+}
+
 export const fmt = (n: number) => new Intl.NumberFormat("fr-FR").format(n);
 export const frDate = (iso: string) => {
   const d = iso.slice(0, 10).split("-");
@@ -80,6 +97,6 @@ export const frDateTime = (iso: string) =>
 // Contrôle minimal de forme avant enregistrement, pour ne jamais écrire un plan cassé.
 export function isValidPlan(p: unknown): p is Plan {
   const x = p as Plan;
-  return !!x && Array.isArray(x.blocs) && Array.isArray(x.lots) && Array.isArray(x.statuses) &&
+  return !!x && Array.isArray(x.blocs) && Array.isArray(x.lots) && Array.isArray(x.statuses) && Array.isArray(x.jalons) &&
     !!x.meta && typeof x.meta.rate === "number" && x.blocs.every((b) => typeof b.id === "string" && Array.isArray(b.subs));
 }

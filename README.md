@@ -4,7 +4,7 @@ Page de présentation du plan de construction de la plateforme de gestion des dr
 Dupliqué du plan ORBYSS (`Yrsa-75/orbyss-plan`) : même code, autres données.
 
 - `/` : page client en lecture seule, protégée par mot de passe (cookie valable 30 jours).
-- `/admin` : console d'administration (connexion Supabase) pour activer / désactiver les blocs, saisir les jours d'un bloc (entier de 1 à 200, vide = « à chiffrer »), changer les statuts, cocher les sous-blocs, publier et restaurer une version. Les blocs du lot Cadrage (C) ne sont pas chiffrés.
+- `/admin` : console d'administration (connexion Supabase) pour activer / désactiver les blocs, saisir les jours d'un bloc (entier de 1 à 200, vide = « à chiffrer »), changer les statuts, cocher les sous-blocs, modifier les jalons (date, intitulé, famille, ajout, suppression, phrase d'accompagnement), publier et restaurer une version. Les blocs du lot Cadrage (C) ne sont pas chiffrés.
 
 ## Pile
 

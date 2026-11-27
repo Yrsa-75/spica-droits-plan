@@ -3,7 +3,8 @@
   "rate": 410,
   "reserve": 0.2,
   "updatedAt": "2026-11-27",
-  "version": 4
+  "version": 5,
+  "jalonsNote": "Hypothèse : démarrage le 14/12/2026, puis deux mois de fonctionnement en double avec Dabaz. Dates à recaler à la signature du devis."
  },
  "statuses": [
   "À cadrer",

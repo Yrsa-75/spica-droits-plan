@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
 import PlanView from "@/components/PlanView";
 import { supabaseBrowser } from "@/lib/browser";
-import { type Plan, frDateTime, isValidPlan } from "@/lib/plan";
+import { type Plan, frDateTime, isValidPlan, jalonsError, sortedJalons } from "@/lib/plan";
 
 type Version = { id: number; created_at: string; created_by_email: string | null; note: string | null };
 type Current = Version & { data: Plan };
@@ -39,7 +39,11 @@ export default function Admin() {
 
   useEffect(() => { if (session) load(); }, [session, load]);
 
-  const dirty = useMemo(() => !!current && !!work && JSON.stringify(work.blocs) !== JSON.stringify(current.data.blocs), [current, work]);
+  const dirty = useMemo(() => !!current && !!work && (
+    JSON.stringify(work.blocs) !== JSON.stringify(current.data.blocs) ||
+    JSON.stringify(work.jalons) !== JSON.stringify(current.data.jalons) ||
+    (work.meta.jalonsNote || "") !== (current.data.meta.jalonsNote || "")
+  ), [current, work]);
 
   // Prévenir la perte de modifications non enregistrées
   useEffect(() => {
@@ -50,8 +54,14 @@ export default function Admin() {
 
   async function save(plan: Plan, noteText: string) {
     if (!current || !isValidPlan(plan)) { setFlash({ kind: "err", text: "Le plan est incomplet, rien n'a été enregistré." }); return; }
+    const jErr = jalonsError(plan);
+    if (jErr) { setFlash({ kind: "err", text: `${jErr} Rien n'a été enregistré.` }); return; }
     setSaving(true); setFlash(null);
-    const next: Plan = { ...plan, meta: { ...plan.meta, updatedAt: new Date().toISOString().slice(0, 10), version: (current.data.meta.version || 1) + 1 } };
+    const next: Plan = {
+      ...plan,
+      jalons: sortedJalons(plan).map((j) => [j[0], j[1].trim(), j[2]] as [string, string, string]),
+      meta: { ...plan.meta, jalonsNote: (plan.meta.jalonsNote || "").trim() || undefined, updatedAt: new Date().toISOString().slice(0, 10), version: (current.data.meta.version || 1) + 1 },
+    };
     const { data, error } = await sb.from("plan_versions")
       .insert({ data: next, note: noteText.trim() || null })
       .select("id, created_at, created_by_email, note, data").single();

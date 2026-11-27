@@ -221,3 +221,13 @@ button.chip{font:inherit;font-size:12px;color:inherit}
 .days-edit:focus-within{border-color:var(--accent)}
 .days-edit.empty span{display:none}
 .days-edit.bad{border-color:var(--warn);background:var(--warn-soft)}
+
+/* Édition des jalons (console d'administration) */
+.jal{margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:16px;display:grid;gap:10px}
+.jal-k{font:700 11.5px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.jal-note{display:grid;gap:6px}
+.jal-row{display:grid;grid-template-columns:160px minmax(0,1fr) 190px auto;gap:8px;align-items:center}
+.jal .inp{height:36px}
+.jal select.inp{padding:0 8px;cursor:pointer}
+.inp.bad{border-color:var(--warn);background:var(--warn-soft)}
+@media (max-width:760px){.jal-row{grid-template-columns:1fr 1fr}.jal-row .jl{grid-column:1/-1;order:-1}}
